@@ -1,3 +1,4 @@
+
 """Chart helper functions for Thenkoodu Kaapi reports. Every docstring is correct."""
 import math
 
@@ -10,12 +11,22 @@ CATEGORY_COLOURS = {"Filter Coffee": "#0072B2", "Cold Coffee": "#E69F00", "Tiffi
                     "Snacks": "#D55E00", "Sweets": "#CC79A7"}
 
 
+# Bug 1 FIX: Support # prefix and three-digit shorthand hexadecimal colours.
 def hex_to_rgb(colour):
     """'#E69F00' or 'E69F00' -> (230, 159, 0). The 3-digit form '#fff' means '#ffffff'."""
-    h = colour
+    h = colour.lstrip("#")
+
     if len(h) == 3:
         h = "".join(ch * 2 for ch in h)
-    return (int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16))
+
+    if len(h) != 6:
+        raise ValueError("Hex colour must contain 3 or 6 hexadecimal digits")
+
+    return (
+        int(h[0:2], 16),
+        int(h[2:4], 16),
+        int(h[4:6], 16)
+    )
 
 
 def rgb_to_hex(rgb):
@@ -24,12 +35,12 @@ def rgb_to_hex(rgb):
 
 
 def format_inr(amount):
-    """Whole rupees in the Indian digit grouping: 1234567 -> '₹12,34,567', 999 -> '₹999'.
-    Rounds to the nearest rupee first. Negative amounts get a minus sign: '-₹1,500'."""
+    """Whole rupees in the Indian digit grouping: 1234567 -> 'â‚¹12,34,567', 999 -> 'â‚¹999'.
+    Rounds to the nearest rupee first. Negative amounts get a minus sign: '-â‚¹1,500'."""
     n = int(round(amount))
     sign = "-" if n < 0 else ""
     s = f"{abs(n):,}"
-    return f"{sign}₹{s}"
+    return f"{sign}â‚¹{s}"
 
 
 def nice_ceiling(x):
