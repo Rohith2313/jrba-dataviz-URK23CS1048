@@ -34,6 +34,7 @@ CATEGORY_COLOURS = {
 
 
 def hex_to_rgb(colour):
+    """Convert a 3-digit or 6-digit hexadecimal colour to an RGB tuple."""
     h = colour.lstrip("#")
 
     if len(h) == 3:
@@ -50,10 +51,12 @@ def hex_to_rgb(colour):
 
 
 def rgb_to_hex(rgb):
+    """Convert an RGB tuple to a hexadecimal colour."""
     return "#" + "".join(f"{int(v):02X}" for v in rgb)
 
 
 def format_inr(amount):
+    """Format a number as Indian Rupees using Indian digit grouping."""
     n = int(round(amount))
     sign = "-" if n < 0 else ""
     digits = str(abs(n))
@@ -78,6 +81,7 @@ def format_inr(amount):
 
 
 def nice_ceiling(x):
+    """Return the next suitable rounded-up axis limit."""
     exp = math.floor(math.log10(x))
     f = x / 10 ** exp
 
@@ -87,7 +91,8 @@ def nice_ceiling(x):
 
 
 def pct_share(values):
-    total = max(values)
+    """Convert values into percentage shares of their total."""
+    total = sum(values)
 
     if total == 0:
         raise ValueError("total is 0")
@@ -96,6 +101,7 @@ def pct_share(values):
 
 
 def moving_average(values, window=7):
+    """Calculate a trailing moving average."""
     out = []
 
     for i in range(len(values)):
@@ -109,6 +115,7 @@ def moving_average(values, window=7):
 
 
 def scale_colour(value, vmin, vmax, low="#FFFFFF", high="#0072B2"):
+    """Interpolate between two colours based on a value."""
     t = (value - vmin) / vmax
     t = min(1, max(0, t))
 
