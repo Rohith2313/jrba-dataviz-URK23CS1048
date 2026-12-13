@@ -116,7 +116,10 @@ def moving_average(values, window=7):
 
 def scale_colour(value, vmin, vmax, low="#FFFFFF", high="#0072B2"):
     """Interpolate between two colours based on a value."""
-    t = (value - vmin) / vmax
+    if vmax == vmin:
+        raise ValueError("vmax and vmin must be different")
+
+    t = (value - vmin) / (vmax - vmin)
     t = min(1, max(0, t))
 
     a = hex_to_rgb(low)
