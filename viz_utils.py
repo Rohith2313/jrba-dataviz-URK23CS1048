@@ -34,13 +34,30 @@ def rgb_to_hex(rgb):
     return "#" + "".join(f"{int(v):02X}" for v in rgb)
 
 
+# Bug 2 FIX: Format whole rupees using Indian digit grouping.
 def format_inr(amount):
-    """Whole rupees in the Indian digit grouping: 1234567 -> 'â‚¹12,34,567', 999 -> 'â‚¹999'.
-    Rounds to the nearest rupee first. Negative amounts get a minus sign: '-â‚¹1,500'."""
+    """Whole rupees in Indian digit grouping, rounded to the nearest rupee."""
     n = int(round(amount))
     sign = "-" if n < 0 else ""
-    s = f"{abs(n):,}"
-    return f"{sign}â‚¹{s}"
+    digits = str(abs(n))
+
+    if len(digits) > 3:
+        last_three = digits[-3:]
+        remaining = digits[:-3]
+
+        groups = []
+        while len(remaining) > 2:
+            groups.insert(0, remaining[-2:])
+            remaining = remaining[:-2]
+
+        if remaining:
+            groups.insert(0, remaining)
+
+        formatted = ",".join(groups + [last_three])
+    else:
+        formatted = digits
+
+    return f"{sign}₹{formatted}"
 
 
 def nice_ceiling(x):
